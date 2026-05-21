@@ -3736,7 +3736,7 @@ def _build_morning_context() -> str:
             FROM memories m
             LEFT JOIN memory_entities me ON m.id = me.memory_id
             LEFT JOIN entities e ON me.entity_id = e.id
-            WHERE m.type = 'commitment' AND m.importance > 0.3 AND m.created_at < ?
+            WHERE m.type = 'commitment' AND m.importance > 0.3 AND m.created_at < ? AND m.invalidated_at IS NULL
             GROUP BY m.id
             ORDER BY m.created_at ASC
             LIMIT 10
